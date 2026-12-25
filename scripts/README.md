@@ -17,3 +17,11 @@ python3 scripts/validate_layout.py data/fixtures/structural-layout.sqlite --allo
 ```
 
 The iOS app refuses to render fixture markers as Quran text.
+
+TestFlight helpers (no secrets are printed):
+
+```bash
+python3 scripts/write_export_options.py --team-id TEAMID --bundle-id com.example.app --out /tmp/ExportOptions.plist
+```
+
+`scripts/write_asc_api_key.py` is used by `.github/workflows/testflight.yml` to write the API key from `ASC_KEY_P8`.

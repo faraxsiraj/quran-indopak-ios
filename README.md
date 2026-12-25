@@ -100,9 +100,17 @@ Full notes: `docs/DATA_SOURCES.md`.
 3. Compare CoreText shaping with HarfBuzz if the licensed face uses features CoreText skips.
 4. Author or license IndoPak-native Tajweed spans; complete the Qari checklist in `docs/TAJWEED_VERIFICATION.md`.
 5. Integrate a licensed 548-page colour-coded scan pack for page-image mode.
-6. Add macOS CI that regenerates the Xcode project and builds the iOS target.
+6. After a licensed data ingest, produce a TestFlight build using `docs/TESTFLIGHT_SETUP.md`.
+
+## CI and TestFlight
+
+- `.github/workflows/ci.yml` runs `swift test` on Linux and an unsigned iOS Simulator build on `macos-latest`.
+- `.github/workflows/testflight.yml` archives and uploads to TestFlight when you dispatch the workflow or push a `v*` tag.
+
+Follow the checklist in [`docs/TESTFLIGHT_SETUP.md`](docs/TESTFLIGHT_SETUP.md): merge to `main`, register a unique bundle ID in your own Apple account, add the four Actions secrets, then run **TestFlight**. Without QUL ingest, the TestFlight build opens with empty states.
 
 ## Verification status
 
 - `swift test` for `QuranCore` is intended to run on Linux and macOS.
 - SwiftUI, CoreText, font registration, and the 548-page pager require Xcode / iOS Simulator on macOS. Those surfaces are scaffolded here and still need that device pass.
+- GitHub Actions macOS archive and a live TestFlight upload can only be confirmed on GitHub’s macOS runners with your App Store Connect secrets.

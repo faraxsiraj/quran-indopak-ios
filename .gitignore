@@ -31,5 +31,13 @@ App/QuranIndoPak/Resources/Data/*
 __pycache__/
 *.pyc
 
+# App Store Connect / signing material — never commit
+*.p8
+AuthKey_*.p8
+*.mobileprovision
+*.cer
+*.p12
+ExportOptions.plist
+
 # OS
 .DS_Store
