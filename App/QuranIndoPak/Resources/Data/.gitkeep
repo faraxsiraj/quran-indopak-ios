@@ -1,0 +1,2 @@
+# Copied from data/processed after a successful ingest + SHA-256 manifest.
+# Expected files: quran-indopak.sqlite, integrity-manifest.json

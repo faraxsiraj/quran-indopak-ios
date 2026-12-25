@@ -1,0 +1,58 @@
+name: QuranIndoPak
+options:
+  bundleIdPrefix: com.quranindopak
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  xcodeVersion: "15.0"
+packages:
+  QuranCore:
+    path: Packages/QuranCore
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  QuranIndoPak:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/QuranIndoPak
+        excludes:
+          - Resources/Fonts/**
+          - Resources/PageImages/**
+          - Resources/Data/**
+      - path: App/QuranIndoPak/Resources/Data
+        type: folder
+        optional: true
+      - path: App/QuranIndoPak/Resources/Fonts
+        type: folder
+        optional: true
+      - path: App/QuranIndoPak/Resources/PageImages
+        type: folder
+        optional: true
+    dependencies:
+      - package: QuranCore
+        product: QuranCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.quranindopak.app
+        PRODUCT_NAME: QuranIndoPak
+        INFOPLIST_FILE: App/QuranIndoPak/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+    info:
+      path: App/QuranIndoPak/Info.plist
+      properties:
+        CFBundleDisplayName: IndoPak Mushaf
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIAppFonts: []

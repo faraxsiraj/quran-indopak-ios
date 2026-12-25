@@ -1,0 +1,35 @@
+# Swift
+.build/
+.swiftpm/
+Packages/QuranCore/.build/
+Packages/QuranCore/.swiftpm/
+
+# Xcode / XcodeGen
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# QUL downloads and ingested Quran databases (fetch locally; see docs/DATA_SOURCES.md)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/processed/_extract/
+data/fixtures/*.sqlite
+
+# Fonts and page scans are licensed assets; never commit unlicensed copies
+App/QuranIndoPak/Resources/Fonts/*
+!App/QuranIndoPak/Resources/Fonts/.gitkeep
+App/QuranIndoPak/Resources/PageImages/*
+!App/QuranIndoPak/Resources/PageImages/.gitkeep
+App/QuranIndoPak/Resources/Data/*
+!App/QuranIndoPak/Resources/Data/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
